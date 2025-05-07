@@ -1,6 +1,6 @@
 [Home](Home)
 
-[Basic usage](Basic usage)
+[Basic usage](Basic-usage)
 
 Modes
 - Basic
