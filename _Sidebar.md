@@ -1,16 +1,16 @@
-[Home]()
+[Home](Home)
 
-[Basic usage]()
+[Basic usage](Basic usage)
 
 Modes
 - Basic
-  - [Emulator]()
-  - [Rewrite]()
+  - [Emulator](Emulator)
+  - [Rewrite](Rewrite)
 - Advanced
-  - [Detect]()
-  - [Select]()
-  - [Learn]()
-  - [Tear]()
+  - [Detect](Detect)
+  - [Select](Select)
+  - [Learn](Learn)
+  - [Tear](Tear)
 
 Hardware
-- [LP-MSP430FR2476 & DLP-7970ABP specifics]()
+- [LP-MSP430FR2476 & DLP-7970ABP specifics](LP-MSP430FR2476 & DLP-7970ABP specifics)
