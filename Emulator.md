@@ -21,7 +21,7 @@ This mode tries to mimic a normal SRI/SRT/ST25TB card, with a few differences:
 | `SLOTS_ST25TB_SUPPORT_2K`  | 2Kb, 512b      | `0x40` | `0x41` & `0x42` |
 | `SLOTS_ST25TB_SUPPORT_512` | 512b           | `0x10` | `0x11` & `0x12` |
 
-> Default configuration is `SLOTS_ST25TB_SUPPORT_4K`
+Default configuration is `SLOTS_ST25TB_SUPPORT_4K`
 
 ## Usage with Proxmark3
 
@@ -127,20 +127,20 @@ When project is configured with `SLOTS_ST25TB_SUPPORT_4K`, UID is stored in sect
 
 You can forge a new valid UID by following format below:
 
-| Model        | Pref | MFG  | Chip    | Serial               |
-|--------------|------|------|---------|----------------------|
-| ST25TB512-AC | 0xd0 | 0x02 | 0x1b    | 40-bit serial number |
-| ST25TB512-AT | 0xd0 | 0x02 | 0x33    | 40-bit serial number |
-| ST25TB02K    | 0xd0 | 0x02 | 0x3f    | 40-bit serial number |
-| ST25TB04K    | 0xd0 | 0x02 | 0x1f    | 40-bit serial number |
-| SRIX4K       | 0xd0 | 0x02 | 000011b | 42-bit serial number |
-| SRIX512      | 0xd0 | 0x02 | 000100b | 42-bit serial number |
-| SRI512       | 0xd0 | 0x02 | 000110b | 42-bit serial number |
-| SRI4K        | 0xd0 | 0x02 | 000111b | 42-bit serial number |
-| SRT512       | 0xd0 | 0x02 | 001100b | 42-bit serial number |
-| SRI2K        | 0xd0 | 0x02 | 001111b | 42-bit serial number |
+| Model          | Pref   | MFG    | Chip      | Serial               |
+|----------------|--------|--------|-----------|----------------------|
+| `ST25TB512-AC` | `0xd0` | `0x02` | `0x1b`    | 40-bit serial number |
+| `ST25TB512-AT` | `0xd0` | `0x02` | `0x33`    | 40-bit serial number |
+| `ST25TB02K`    | `0xd0` | `0x02` | `0x3f`    | 40-bit serial number |
+| `ST25TB04K`    | `0xd0` | `0x02` | `0x1f`    | 40-bit serial number |
+| `SRIX4K`       | `0xd0` | `0x02` | `000011b` | 42-bit serial number |
+| `SRIX512`      | `0xd0` | `0x02` | `000100b` | 42-bit serial number |
+| `SRI512`       | `0xd0` | `0x02` | `000110b` | 42-bit serial number |
+| `SRI4K`        | `0xd0` | `0x02` | `000111b` | 42-bit serial number |
+| `SRT512`       | `0xd0` | `0x02` | `001100b` | 42-bit serial number |
+| `SRI2K`        | `0xd0` | `0x02` | `001111b `| 42-bit serial number |
 
-Example: `D0021F1122334455` for a `ST25TB04K` with serial number 0x1122334455.  
+Example: `D0021F1122334455` for a `ST25TB04K` with serial number `0x1122334455`.  
 > ℹ️ Do not forgot to reverse bytes order for Proxmark3!
 
 ```
