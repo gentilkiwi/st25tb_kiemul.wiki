@@ -14,11 +14,11 @@ This mode tries to mimic a normal SRI/SRT/ST25TB card, with a few differences:
 
 ## Internal sectors
 
-| Slots support configured   | System | UID             |
-|----------------------------|--------|-----------------|
-| `SLOTS_ST25TB_SUPPORT_4K`  | `0x80` | `0x81` & `0x82` |
-| `SLOTS_ST25TB_SUPPORT_2K`  | `0x40` | `0x41` & `0x42` |
-| `SLOTS_ST25TB_SUPPORT_512` | `0x10` | `0x11` & `0x12` |
+| Slots support configured   | Chip support   | System | UID             |
+|----------------------------|----------------|--------|-----------------|
+| `SLOTS_ST25TB_SUPPORT_4K`  | 4Kb, 2Kb, 512b | `0x80` | `0x81` & `0x82` |
+| `SLOTS_ST25TB_SUPPORT_2K`  | 2Kb, 512b      | `0x40` | `0x41` & `0x42` |
+| `SLOTS_ST25TB_SUPPORT_512` | 512b           | `0x10` | `0x11` & `0x12` |
 
 > Default configuration is `SLOTS_ST25TB_SUPPORT_4K`
 
