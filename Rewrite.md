@@ -1,4 +1,4 @@
-This mode attempts to write the emulator's content back to the original card.  
+This mode attempts to write the emulator's content (memory can be different thant slot), back to the original card.  
 It begins by scanning for a card while the BLUE status LED is blinking.
 
 | Leds                                   | Description                                                                                                               |
