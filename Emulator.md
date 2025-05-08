@@ -2,7 +2,7 @@ This mode tries to mimic a normal SRI/SRT/ST25TB card, with a few differences:
 - Sectors `0x05` and `0x06` are not limited to decrement ;
 - Sector `0xff` (system area) is not used to lock sectors/OTP ;
 - The UID is user-programmable ;
-- Any (_may change_) write operation to sector `0xfe` stores the currently emulated card to flash memory in the current slot.
+- Sector `0xfe` is used for [special commands](#special-commands) (like to save currently emulated card to flash memory in the current slot)
   - Otherwise, modifications can be lost.
 
 | Leds                                   | Description                    |
@@ -178,7 +178,9 @@ Example: `D0021F1122334455` for a `ST25TB04K` with serial number 0x1122334455.
 
 ## Special commands
 
-Format: `hf 14b raw --sr --crc --data 09fe[cmd 1B][args 3B]`  
+To be able to use commands, you must send a ST25TB write instruction (`0x09`) to the special sector `0xfe`.
+
+Format of commands: `hf 14b raw --sr --crc --data 09fe[cmd 1B][args 3B]`  
 ℹ️ You can also use `hf 14b wrbl --block 0xfe --data [cmd 1B][args 3B] --force` but you will encounter error messages, and the result will not be displayed - even though the operation does succeed.
 
 ### Saving modifications
