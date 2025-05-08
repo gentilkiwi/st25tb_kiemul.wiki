@@ -84,7 +84,7 @@ _Here on slot #0 with default data_
 ```
 
 #### Writing new one:
-> ⚠️ Do not try this on a real card - only on the emulator!  
+> ⚠️ Do not try this on a **real card** - only on the emulator!  
 > Counters in sectors `0x05` and `0x06` only accept values lower than the current one. You may be unable to write into again after.
 ```
 [usb] pm3 --> hf 14b wrbl --block 0x05 --data 08000000
@@ -105,7 +105,7 @@ _Here on slot #0 with default data_
 
 ### Playing with UID
 > ⚠️ Do not push incorrect values, otherwise some readers can refuse to interract with.  
-> Fortunately, Proxmark3 is cool with that :)
+> ✅ Fortunately, Proxmark3 is cool with that :)
 
 When project is configured with `SLOTS_ST25TB_SUPPORT_4K`, UID is stored in sectors `0x81` & `0x82`. Even when using 512 or 2k flavors in 4k slots.
 
@@ -140,7 +140,7 @@ You can forge a new valid UID by following format below:
 | SRI2K        | 0xd0 | 0x02 | 001111b | 42-bit serial number |
 
 Example: `D0021F1122334455` for a `ST25TB04K` with serial number 0x1122334455.  
-Do not forgot to reverse bytes order for Proxmark3!
+> ℹ️ Do not forgot to reverse bytes order for Proxmark3!
 
 ```
 [usb] pm3 --> hf 14b wrbl --block 0x81 --data 55443322 --force
@@ -154,7 +154,7 @@ Do not forgot to reverse bytes order for Proxmark3!
 [+] SRIX4K Write block 82 - 11 3F 02 D0
 [+] SRx write block ( ok )
 ```
-> Do not forget to use the `--force` argument to override the theoretical maximum block number.
+> ℹ️ Do not forgot to use the `--force` argument to override the theoretical maximum block number.
 
 #### Verifying UID
 
@@ -179,7 +179,7 @@ Do not forgot to reverse bytes order for Proxmark3!
 
 When interacting with the emulator, all changes are stored in volatile memory.  
 To make modifications persistent in the current slot (in FRAM), you must send a special write command to sector `0xfe`.  
-Currently, the expected data is `ffffffff`, but this value may change in the future: for example, to allow selection of the target slot.
+Currently, the expected data is `ffffffff`, but this value may change in the future: for example, to allow selection of the target slot ❓.
 
 ```
 [usb] pm3 --> hf 14b wrbl --block 0xfe --data ffffffff --force
@@ -188,7 +188,7 @@ Currently, the expected data is `ffffffff`, but this value may change in the fut
 [+] SRIX4K Write block FE - FF FF FF FF
 [=] Verifying block ( failed )
 ```
-> Verification will fail because sector `0xfe` cannot be read - this is expected, as the sector does not actually exist.
+> ℹ️ Verification will fail because sector `0xfe` cannot be read - this is expected, as the sector does not actually exist.
 
 ### Curiosity
 
