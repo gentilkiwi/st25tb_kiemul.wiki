@@ -9,8 +9,9 @@ This mode tries to mimic a normal SRI/SRT/ST25TB card, with a few differences:
 |----------------------------------------|--------------------------------|
 | ![](images/mode_emulator.png)          | Waiting for reader commands... |
 
-> By default, data from slot #0 is used.
-> However, changes are not persistent unless written to the special sector `0xfe`.
+ℹ️ Changes are not persistent unless:
+- Using special [WRITE](#saving-modifications) command ;
+- ❗Pressing SW2 (right one) to save to current slot (only if not slot #0).
 
 ## Internal sectors
 
