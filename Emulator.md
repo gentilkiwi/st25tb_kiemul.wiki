@@ -175,25 +175,77 @@ Example: `D0021F1122334455` for a `ST25TB04K` with serial number 0x1122334455.
 > Serial  : 0x1122334455
 > ```
 
-## Saving modifications
+## Special commands
+
+Format: `hf 14b raw --sr --crc --data 09fe[cmd 1B][args 3B]`  
+ℹ️ You can also use `hf 14b wrbl --block 0xfe --data [cmd 1B][args 3B] --force` but you will encounter error messages, and the result will not be displayed - even though the operation does succeed.
+
+### Saving modifications
 
 When interacting with the emulator, all changes are stored in volatile memory.  
-To make modifications persistent in the current slot (in FRAM), you must send a special write command to sector `0xfe`.  
-Currently, the expected data is `ffffffff`, but this value may change in the future: for example, to allow selection of the target slot ❓.
+To make modifications persistent, you must send a special write command `0xff` to the sector `0xfe`.
 
-```
-[usb] pm3 --> hf 14b wrbl --block 0xfe --data ffffffff --force
-[-] ⛔ block number out of range, max 127 (0x7F), got 254
-[=] overriding block check
-[+] SRIX4K Write block FE - FF FF FF FF
-[=] Verifying block ( failed )
-```
-> ℹ️ Verification will fail because sector `0xfe` cannot be read - this is expected, as the sector does not actually exist.
+| CMD    | ARGS[0]  | ARGS[1] | ARGS[2] | Description                       |
+|--------|----------|---------|---------|-----------------------------------|
+| `0xff` | _slot #_ | `0xff`  | `0xff`  | Save modification to slot #       |
+| `0xff` | `0xff`   | `0xff`  | `0xff`  | Save modification to current slot |
+| `0xff` | `0x01`   | `0xff`  | `0xff`  | Save modification to slot #1      |
+| `0xff` | `0x07`   | `0xff`  | `0xff`  | Save modification to slot #7      |
 
-### Curiosity
+- Example to save modifications to the current slot:
+  ```
+  [usb] pm3 --> hf 14b raw --sr --crc --data 09feffffffff
+  [+] received 6 bytes
+  [+] CA FE BA BE [ 6D 1C ] ( ok )
+  ```
+- Example to save modifications to slot #2:
+  ```
+  [usb] pm3 --> hf 14b raw --sr --crc --data 09feff02ffff
+  [+] received 6 bytes
+  [+] CA FE BA BE [ 6D 1C ] ( ok )
+  ```
 
-While not part of the official ST25TB specification, at this time, this special write command to sector `0xfe` return value:
-```
-18288 | 21360 | Rdr |09  FE  00  00  00  00  E2  2C |  ok | WRITE_BLK(254)
-  919 |  3543 | Tag |CA  FE  BA  BE  6D  1C         |  ok |
-```
+> Results
+> - ✅ - `CAFEBABE`
+> - ❌ - `DECAFBAD`
+
+### Change slot
+
+To change the slot by the emulator, you must send a special change command `0xfe` to the sector `0xfe`.
+
+| CMD    | ARGS[0]  | ARGS[1] | ARGS[2] | Description           |
+|--------|----------|---------|---------|-----------------------|
+| `0xfe` | _slot #_ | `0xff`  | `0xff`  | Change to slot #      |
+| `0xfe` | `0xff`   | `0xff`  | `0xff`  | Return current slot # |
+| `0xfe` | `0x01`   | `0xff`  | `0xff`  | Change to slot #1     |
+| `0xfe` | `0x07`   | `0xff`  | `0xff`  | Change to slot #7     |
+
+- Example to get current slot # :
+  ```
+  [usb] pm3 --> hf 14b raw --sr --crc --data 09fefeffffff
+  [+] received 3 bytes
+  [+] 04 [ 5C B6 ] ( ok )
+  ```
+  Slot # is here `0x04`
+  
+- Example to change to slot #7 :
+  ```
+  [usb] pm3 --> hf 14b raw --sr --crc --data 09fefe07ffff
+  [+] received 3 bytes
+  [+] 07 [ C7 84 ] ( ok )
+  ```
+  
+> Results
+> - ✅ - _slot #_
+> - ❌ - `DECAFBAD`
+
+### Restart
+
+To restart the device by the emulator, you must send a special restart command `0x00` to the sector `0xfe`.
+
+| CMD    | ARGS[0] | ARGS[1] | ARGS[2] | Description        |
+|--------|---------|---------|---------|--------------------|
+| `0x00` | `0xff`  | `0xff`  | `0xff`  | Restart the device |
+
+Example: `hf 14b raw --sr --crc --data 09fe00ffffff -r`
+> Results: n/a (that's why there is the `-r` argument, as no return is expected)
