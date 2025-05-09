@@ -3,7 +3,7 @@
 [Basic usage](Basic-usage)
 
 Modes
-- Basic
+- Normal
   - [Emulator](Emulator)
   - [Rewrite](Rewrite)
 - Advanced
