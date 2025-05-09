@@ -1,7 +1,5 @@
 [Home](Home)
 
-[Basic usage](Basic-usage)
-
 Modes
 - Normal
   - [Emulator](Emulator)
